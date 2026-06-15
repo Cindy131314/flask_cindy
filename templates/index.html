@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediksi Diabetes AI Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Variabel Palet Warna Premium */
+        :root {
+            --primary: #2563EB;
+            --primary-dark: #1E40AF;
+            --surface: #FFFFFF;
+            --text-main: #0F172A;
+            --text-muted: #64748B;
+            --border: #E2E8F0;
+            --ring: rgba(37, 99, 235, 0.15);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #F0F9FF 0%, #DBEAFE 100%);
+            color: var(--text-main);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Kartu Utama dengan Soft Shadow dan Animasi */
+        .card {
+            background: var(--surface);
+            width: 100%;
+            max-width: 700px;
+            padding: 48px;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px -15px rgba(0,0,0,0.05), 0 0 0 1px rgba(0,0,0,0.02);
+            animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Tipografi Judul */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h2 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #1E3A8A, #3B82F6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header p {
+            color: var(--text-muted);
+            font-size: 15px;
+            margin-top: 8px;
+        }
+
+        /* Kotak Hasil yang Elegan */
+        .result-box {
+            background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+            color: white;
+            padding: 18px;
+            border-radius: 16px;
+            text-align: center;
+            font-weight: 600;
+            margin-bottom: 30px;
+            font-size: 17px;
+            box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.25);
+            animation: popIn 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.95); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Layout Grid */
+        form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        /* Form Input Styling */
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 15px;
+            font-family: inherit;
+            color: var(--text-main);
+            background-color: #F8FAFC;
+            box-sizing: border-box;
+            transition: all 0.25s ease;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            background-color: var(--surface);
+            box-shadow: 0 0 0 4px var(--ring);
+        }
+
+        input::placeholder {
+            color: #94A3B8;
+        }
+
+        /* Micro-interaction pada Tombol */
+        .submit-btn {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            padding: 18px;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 16px;
+            box-shadow: 0 10px 20px -5px rgba(37, 99, 235, 0.3);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px -5px rgba(37, 99, 235, 0.4);
+        }
+        
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Kustomisasi Tanda Panah pada Select */
+        select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2364748B'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            background-size: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="header">
+            <h2>Medical AI Dashboard</h2>
+            <p>Masukkan metrik kesehatan untuk analisis prediksi / <i>Enter health metrics for predictive analysis</i></p>
+        </div>
+
+        {% if prediction %}
+        <div class="result-box">
+            Diagnosa AI / <i>AI Diagnosis</i>: {{ prediction }}
+        </div>
+        {% endif %}
+
+        <form method="POST" action="/predict">
+            <div class="full-width">
+                <label>Pilih Mesin AI / <i>Choose AI Model</i></label>
+                <select name="model" required>
+                    <option value="model_dt">Decision Tree Classifier</option>
+                    <option value="model_svc">Support Vector Machine (SVC)</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Jumlah Kehamilan / <i>Pregnancies</i></label>
+                <input type="number" name="pregnancies" required placeholder="Contoh / Example: 2">
+            </div>
+
+            <div>
+                <label>Kadar Glukosa / <i>Glucose</i></label>
+                <input type="number" name="glucose" required placeholder="Contoh / Example: 120">
+            </div>
+
+            <div>
+                <label>Tekanan Darah / <i>Blood Pressure</i></label>
+                <input type="number" name="blood_pressure" required placeholder="Contoh / Example: 80">
+            </div>
+
+            <div>
+                <label>Ketebalan Kulit / <i>Skin Thickness (mm)</i></label>
+                <input type="number" name="skin_thickness" required placeholder="Contoh / Example: 20">
+            </div>
+
+            <div>
+                <label>Kadar Insulin / <i>Insulin Level</i></label>
+                <input type="number" name="insulin" required placeholder="Contoh / Example: 85">
+            </div>
+
+            <div>
+                <label>Indeks Massa Tubuh / <i>BMI</i></label>
+                <input type="number" step="any" name="bmi" required placeholder="Contoh / Example: 25.5">
+            </div>
+
+            <div>
+                <label>Riwayat Keturunan / <i>DPF</i></label>
+                <input type="number" step="any" name="dpf" required placeholder="Contoh / Example: 0.5">
+            </div>
+
+            <div>
+                <label>Umur Pasien / <i>Age</i></label>
+                <input type="number" name="age" required placeholder="Contoh / Example: 30">
+            </div>
+            
+            <button type="submit" class="submit-btn full-width">Jalankan Analisis Prediksi / <i>Run Predictive Analysis</i></button>
+        </form>
+    </div>
+</body>
+</html>
